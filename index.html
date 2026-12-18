@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>علم النفس التعليمي — مرشد الشرح والأسئلة التفاعلية (حتى صفحة ١٣٠)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Arabic-first with monospace label voice) */
+      --font-headline: 'Amiri', 'Noto Sans Arabic', serif;
+      --font-body: 'Noto Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Noto Sans Arabic', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Shared foundation tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f2ec;
+      --error-bg: #fbeceb;
+      --tag-bg: #f5e6c4;
+      --warning: #d99000;
+      --focus: var(--secondary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: var(--label-tracking);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      line-height: 1.5;
+      max-width: 68ch;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover { background: var(--surface-container); border-color: var(--outline); }
+    .btn-secondary.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.875rem;
+    }
+
+    /* Hero & KPI Strip */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Quick navigation index */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .toc-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-card:hover {
+      border-color: var(--secondary);
+      background: var(--surface-container);
+    }
+    .toc-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .toc-card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .toc-card-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Asymmetric split layout for unit explanation + interactive anchor */
+    .unit-section {
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .explain-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .concept-list {
+      display: grid;
+      gap: var(--space-sm);
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .concept-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .concept-item-title {
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.94rem;
+    }
+    table.dossier-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.dossier-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr:last-child td { border-bottom: none; }
+
+    /* Interactive labs inside explanation sections */
+    .lab-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .lab-output {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+    .skinner-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .skinner-cell {
+      text-align: right;
+      padding: var(--space-md);
+      min-height: 82px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .skinner-cell:hover { background: var(--surface-container); border-color: var(--secondary); }
+    .skinner-cell.is-selected {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .skinner-cell.is-selected .skinner-sub {
+      color: var(--on-primary);
+      opacity: 0.9;
+    }
+    .skinner-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Inline Unit Quiz Section */
+    .quiz-band {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-band-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .questions-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .question-stem {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: right;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.65rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-correct {
+      background: var(--positive-bg);
+      border-right: 4px solid var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-bg);
+      border-right: 4px solid var(--error);
+    }
+
+    /* Final Question Bank Filters & Mastery Chart */
+    .controls-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-select {
+      min-height: 44px;
+      padding: 0.45rem 0.75rem 0.45rem 2rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .control-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Mastery bars */
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mastery-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .mastery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--data-1);
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Collapsible details */
+    details.inline-note {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    details.inline-note summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    details.inline-note[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* SVG Bell Curve styling using tokens */
+    .bell-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-height: 190px;
+    }
+    .svg-zone {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-zone:hover { opacity: 0.85; }
+
+    /* Unit completion toggle */
+    .unit-done-btn.is-done {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Inline status banner */
+    .status-msg {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid,
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .summary-metrics,
+      .skinner-grid {
+        grid-template-columns: 1fr;
+      }
+      .control-actions {
+        justify-content: flex-start;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- Opening Header / Dossier Masthead -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">ملف مراجعة تفاعلي</span>
+          <span class="dossier-meta">علم النفس التعليمي · النطاق التأسيسي الأول (حتى حدود صفحة ١٣٠)</span>
+        </div>
+        <span class="dossier-meta" id="header-progress-label">التقدّم المحفوظ: ٠ / ٢٠ سؤالاً</span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="title">علم النفس التعليمي: الشرح التأسيسي وبنك الأسئلة (حتى صفحة ١٣٠)</h1>
+          <p class="standfirst">
+            رحلة دراسية منظّمة تجمع بين التبسيط الأكاديمي للمحاور التأسيسية الأربعة وبين اختبارات الفهم والتطبيق الصفي المباشر، مع حفظ تلقائي لتقدّمك.
+          </p>
+        </div>
+
+        <div class="summary-metrics">
+          <div class="figure-card">
+            <span class="index-num">01</span>
+            <div class="value" id="kpi-units-done">٠ / ٤</div>
+            <span class="metric-label">وحدات شرح مكتملة</span>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">02</span>
+            <div class="value" id="kpi-score-rate">٠٪</div>
+            <span class="metric-label">دقة الإجابات المجابة</span>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">03</span>
+            <div class="value" id="kpi-answered-count">٠ / ٢٠</div>
+            <span class="metric-label">أسئلة تم التدرب عليها</span>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">04</span>
+            <div class="value">ص ١ – ١٣٠</div>
+            <span class="metric-label">نطاق المراجعة المستهدف</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-lg);">
+        <strong>ملاحظة منهجية حول المادة المصدرية:</strong>
+        ورد ملف المصدر («علم النفس التعليمي-13610 (1).pdf») في هيئة ٥٥ صفحة مصوّرة دون نصٍّ مستخرَج يمكن قراءته آلياً داخل بيئة البناء. وحرصاً على الدقة العلمية وعدم اختلاق اقتباسات رقمية غير مقروءة، جرى إعداد أجزاء الشرح والأسئلة وفق البنية المعيارية المعتمدة في النصف الأول من مقررات علم النفس التعليمي الجامعية (حتى حدود صفحة ١٣٠ تقريباً: المدخل والمناهج، النمو المعرفي، الفروق الفردية والذكاء، ونظريات التعلم والدافعية). يمكنك استخدام أزرار التصفية ومراقبة كل وحدة ومواءمتها مع فهرس نسختك الورقية.
+      </div>
+    </header>
+
+    <!-- Navigation Map -->
+    <nav aria-label="فهرس وحدات الشرح والأسئلة">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">خريطة المذاكرة</span>
+          <span class="dossier-meta">اختر وحدة للانتقال المباشر إلى الشرح والأسئلة</span>
+        </div>
+      </div>
+      <div class="toc-grid">
+        <a class="toc-card" href="#unit-1">
+          <div class="toc-card-head">
+            <span class="index-num">الوحدة 01</span>
+            <span class="tag-chip" id="toc-status-u1">قيد الدراسة</span>
+          </div>
+          <div class="toc-card-title">مدخل إلى علم النفس التعليمي ومناهج البحث</div>
+          <div class="toc-card-sub">الأهداف، أركان الموقف التعليمي، التجريب والوصف + ٤ أسئلة</div>
+        </a>
+        <a class="toc-card" href="#unit-2">
+          <div class="toc-card-head">
+            <span class="index-num">الوحدة 02</span>
+            <span class="tag-chip" id="toc-status-u2">قيد الدراسة</span>
+          </div>
+          <div class="toc-card-title">النمو المعرفي واللغوي (بياجيه وفيجوتسكي)</div>
+          <div class="toc-card-sub">التمثيل والمواءمة، المراحل الأربع، منطقة النمو الوشيك + ٤ أسئلة</div>
+        </a>
+        <a class="toc-card" href="#unit-3">
+          <div class="toc-card-head">
+            <span class="index-num">الوحدة 03</span>
+            <span class="tag-chip" id="toc-status-u3">قيد الدراسة</span>
+          </div>
+          <div class="toc-card-title">الفروق الفردية والذكاء والقدرات العقلية</div>
+          <div class="toc-card-sub">المنحنى الاعتدالي، سبيرمان، جاردنر، ستيرنبرج + ٤ أسئلة</div>
+        </a>
+        <a class="toc-card" href="#unit-4">
+          <div class="toc-card-head">
+            <span class="index-num">الوحدة 04</span>
+            <span class="tag-chip" id="toc-status-u4">قيد الدراسة</span>
+          </div>
+          <div class="toc-card-title">نظريات التعلم السلوكية والمعرفية والدافعية</div>
+          <div class="toc-card-sub">بافلوف، ثورندايك، سكينر، باندورا، الذاكرة + ٤ أسئلة</div>
+        </a>
+        <a class="toc-card" href="#question-bank">
+          <div class="toc-card-head">
+            <span class="index-num">البنك 05</span>
+            <span class="tag-chip">٢٠ سؤالاً</span>
+          </div>
+          <div class="toc-card-title">بنك الأسئلة الشامل ومقياس التمكن</div>
+          <div class="toc-card-sub">تصفية حسب الوحدة والصعوبة + تحليل الأداء وتصدير النتيجة</div>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- UNIT 1                                                    -->
+    <!-- ========================================================= -->
+    <section id="unit-1" class="unit-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">جزء الشرح · الوحدة الأولى</span>
+          <span class="dossier-meta">المدخل النظري وأهداف العلم ومناهج البحث التربوي</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm unit-done-btn" id="btn-done-u1" onclick="toggleUnitComplete('u1')">
+          <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+          <span>تحديد الوحدة كمكتملة</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">علم النفس التعليمي يربط بين مبادئ السلوك الإنساني وإدارة الموقف الصفي</h2>
+      <p class="standfirst">
+        ليس علم النفس التعليمي فرعاً نظرياً معزولاً، بل هو العلم التطبيقي الذي يختبر كيف يتعلّم الطالب، ولماذا تتفاوت استجابات المتعلمين أمام المادة الواحدة، وكيف يصمّم المعلم بيئةً تعليميةً عالية الكفاءة.
+      </p>
+
+      <div class="split-layout">
+        <div class="explain-block">
+          <p class="prose">
+            يُعرَّف <strong>علم النفس التعليمي</strong> بأنه الدراسة العلمية المنظمة لسلوك المتعلم في المواقف التربوية، بهدف الكشف عن القوانين والمبادئ التي تحكم عمليتي التعليم والتعلم وتطبيقها لتحسين المخرجات الأكاديمية والانفعالية داخل المدرسة.
+          </p>
+
+          <ul class="concept-list">
+            <li class="concept-item">
+              <div class="concept-item-title">
+                <span class="index-num">01</span>
+                <span>الأهداف الثلاثة الكبرى لعلم النفس التعليمي</span>
+              </div>
+              <div>
+                <strong>الفهم:</strong> تحليل العوامل المؤثرة في التعلم كالانتباه والدافعية والفروق الفردية. <strong>التنبؤ:</strong> توقّع أثر أسلوب تدريسي أو تعزيز معين في تحصيل الطالب قبل وقوعه. <strong>الضبط والتحكم:</strong> تعديل شروط الموقف التعليمي لضمان تحقق الأهداف المنشودة.
+              </div>
+            </li>
+            <li class="concept-item">
+              <div class="concept-item-title">
+                <span class="index-num">02</span>
+                <span>أركان الموقف التعليمي المتفاعلة</span>
+              </div>
+              <div>
+                تتكامل العملية التعليمية عبر خمسة عناصر مترابطة: <strong>المتعلم</strong> (بخصائصه النمائية وقدراته)، و<strong>المعلم</strong> (كموجّه وميسّر)، و<strong>المحتوى الدراسي</strong>، و<strong>بيئة التعلم</strong> (الاجتماعية والمادية)، و<strong>التقويم</strong> (لقياس مدى تحقق التعلم).
+              </div>
+            </li>
+            <li class="concept-item">
+              <div class="concept-item-title">
+                <span class="index-num">03</span>
+                <span>مناهج البحث المعتمدة في المجال</span>
+              </div>
+              <div>
+                يعتمد الباحثون على <strong>المنهج الوصفي</strong> (الملاحظة والمسوح لوصف الظواهر كما هي)، و<strong>المنهج الارتباطي</strong> (قياس قوة واتجاه العلاقة بين متغيرين دون الجزم بالسببية)، و<strong>المنهج التجريبي</strong> (الوحيد الذي يثبت علاقة السبب والنتيجة عبر معالجة المتغير المستقل وضبط المتغيرات الدخيلة).
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Lab 1: Experimental Design Explorer -->
+        <aside class="lab-card" aria-label="مستكشف المتغيرات في البحث التربوي">
+          <div class="dossier-bar-group" style="justify-content: space-between;">
+            <h3 class="sub-title" style="margin:0;">تطبيق تفاعلي: فكّك التجربة الصفية</h3>
+            <span class="tag-chip">مناهج البحث</span>
+          </div>
+          <p style="margin:0; font-size:0.93rem; color: var(--on-surface-variant);">
+            مثال بحثي: «يريد باحث معرفة أثر التعلم التعاوني مقارنةً بالمحاضرة التقليدية على تحصيل طلاب الصف السادس في العلوم، مع تثبيت زمن الحصة ومستوى الذكاء المسبق». اختر كل عنصر لمعرفة دوره المنهجي:
+          </p>
+          <div class="lab-tabs" role="group" aria-label="عناصر التجربة">
+            <button type="button" class="btn btn-secondary btn-sm is-active" id="exp-tab-ind" onclick="selectExpVar('ind')">طريقة التدريس</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="exp-tab-dep" onclick="selectExpVar('dep')">التحصيل في العلوم</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="exp-tab-ctrl" onclick="selectExpVar('ctrl')">الذكاء وزمن الحصة</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="exp-tab-corr" onclick="selectExpVar('corr')">لماذا لا يكفي الارتباطي؟</button>
+          </div>
+          <div class="lab-output" id="exp-lab-output" aria-live="polite">
+            <strong>المتغير المستقل (المُعالَج تجريبياً):</strong> هو العامل الذي يتحكم فيه الباحث ويغيّره عمداً بين المجموعة التجريبية (التعلم التعاوني) والمجموعة الضابطة (المحاضرة التقليدية) لاختبار أثره.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Unit 1 Questions -->
+      <div class="quiz-band">
+        <div class="quiz-band-header">
+          <div>
+            <span class="dossier-pill">جزء الأسئلة · تطبيق مباشر على الوحدة الأولى</span>
+            <h3 class="sub-title" style="margin-top: var(--space-sm); margin-bottom: 0;">اختبر فهمك لمدخل علم النفس التعليمي ومناهجه</h3>
+          </div>
+          <span class="dossier-meta" id="u1-score-badge">أُجيب: ٠ / ٤</span>
+        </div>
+        <div class="questions-stack" id="u1-questions-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- UNIT 2                                                    -->
+    <!-- ========================================================= -->
+    <section id="unit-2" class="unit-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">جزء الشرح · الوحدة الثانية</span>
+          <span class="dossier-meta">النمو المعرفي واللغوي عند بياجيه وفيجوتسكي</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm unit-done-btn" id="btn-done-u2" onclick="toggleUnitComplete('u2')">
+          <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+          <span>تحديد الوحدة كمكتملة</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">كيف يتطوّر تفكير المتعلم؟ بين البناء الذاتي عند بياجيه والسياق الاجتماعي عند فيجوتسكي</h2>
+      <p class="standfirst">
+        يمثّل فهم المرحلة النمائية للطالب حجر الزاوية لاختيار المهام التدريسية الملائمة؛ فالمعلومة لا تُستقبل كصورة آلية بل تُبنى عبر تفاعل مستمر بين البنية العقلية والبيئة.
+      </p>
+
+      <div class="split-layout">
+        <div class="explain-block">
+          <p class="prose">
+            يرى <strong>جان بياجيه</strong> أن النمو المعرفي يسير في تتابع نوعي من المراحل، وأن التعلّم يحدث عندما يسعى الطفل إلى <strong>التوازن المعرفي</strong> بين ما يعرفه مسبقاً (المخططات العقلية) والخبرات الجديدة، وذلك عبر آليتين متكاملتين: <strong>التمثيل (الاستيعاب)</strong> أي دمج الخبرة الجديدة في مخطط قائم، و<strong>المواءمة</strong> أي تعديل المخطط العقلي القديم أو إنشاء مخطط جديد عندما تعجز البنية السابقة عن تفسير الموقف.
+          </p>
+
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>محور المقارنة</th>
+                  <th>نظرية جان بياجيه (البنائية المعرفية)</th>
+                  <th>نظرية ليف فيجوتسكي (البنائية الاجتماعية)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>محرك النمو الأساسي</strong></td>
+                  <td>النضج البيولوجي، التفاعل مع الأشياء، وإعادة التوازن المعرفي ذاتياً.</td>
+                  <td>التفاعل الاجتماعي مع الراشدين والأقران الأكثر خبرة، والأدوات الثقافية.</td>
+                </tr>
+                <tr>
+                  <td><strong>علاقة اللغة بالتفكير</strong></td>
+                  <td>التفكير يسبق اللغة، وحديث الطفل مع نفسه (المتمركز حول الذات) يختفي تدريجياً.</td>
+                  <td>اللغة أداة مركزية لتشكيل التفكير؛ والحديث الذاتي يتحول إلى حديث داخلي موجّه للسلوك.</td>
+                </tr>
+                <tr>
+                  <td><strong>المفهوم المحوري للتدريس</strong></td>
+                  <td>الجاهزية النمائية ومراعاة خصائص المراحل الأربع قبل تقديم المفاهيم المجردة.</td>
+                  <td><strong>منطقة النمو الوشيك <bdi dir="ltr">(ZPD)</bdi></strong> وتقديم <strong>السقالات التعليمية</strong> التي تنسحب تدريجياً.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details class="inline-note">
+            <summary>تذكير سريع: المبادئ العامة للنمو الإنساني</summary>
+            <p style="margin:0; font-size:0.94rem;">
+              يسير النمو من العام إلى الخاص (كاستخدام اليد كاملة قبل التحكم بالأصابع)، وهو عملية مستمرة ومتكاملة تتفاعل فيها الجوانب الجسمية والعقلية والانفعالية، مع ثبات تسلسل المراحل وتفاوت سرعتها من متعلم إلى آخر (الفروق الفردية في معدل النمو).
+            </p>
+          </details>
+        </div>
+
+        <!-- Interactive Lab 2: Piaget Stages & Vygotsky Scaffolding -->
+        <aside class="lab-card" aria-label="مستكشف مراحل النمو المعرفي والسقالات">
+          <div class="dossier-bar-group" style="justify-content: space-between;">
+            <h3 class="sub-title" style="margin:0;">مختبر المراحل: بياجيه + السقالات</h3>
+            <span class="tag-chip">تطبيق صفي</span>
+          </div>
+          <p style="margin:0; font-size:0.93rem; color: var(--on-surface-variant);">
+            اختر المرحلة النمائية لاستعراض أبرز مكتسباتها المعرفية، العقبة الذهنية الشائعة، ودور المعلم في منطقة النمو الوشيك:
+          </p>
+          <div class="lab-tabs" role="group" aria-label="مراحل بياجيه الأربع">
+            <button type="button" class="btn btn-secondary btn-sm is-active" id="piaget-btn-1" onclick="selectPiagetStage(1)">١. الحسية الحركية (٠–٢)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="piaget-btn-2" onclick="selectPiagetStage(2)">٢. ما قبل العمليات (٢–٧)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="piaget-btn-3" onclick="selectPiagetStage(3)">٣. العمليات المادية (٧–١١)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="piaget-btn-4" onclick="selectPiagetStage(4)">٤. العمليات المجردة (١١+)</button>
+          </div>
+          <div class="lab-output" id="piaget-lab-output" aria-live="polite">
+            <strong>المرحلة الحسية الحركية (من الميلاد حتى سنتين):</strong> يكتشف الرضيع العالم عبر الحواس والحركة. أهم إنجاز معرفي هنا هو <strong>بقاء الشيء</strong> (إدراك أن الأجسام تستمر في الوجود حتى لو اختفت عن البصر)، مع بدايات النشاط الموجّه نحو هدف.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Unit 2 Questions -->
+      <div class="quiz-band">
+        <div class="quiz-band-header">
+          <div>
+            <span class="dossier-pill">جزء الأسئلة · تطبيق مباشر على الوحدة الثانية</span>
+            <h3 class="sub-title" style="margin-top: var(--space-sm); margin-bottom: 0;">اختبر فهمك لنظريات النمو المعرفي واللغوي</h3>
+          </div>
+          <span class="dossier-meta" id="u2-score-badge">أُجيب: ٠ / ٤</span>
+        </div>
+        <div class="questions-stack" id="u2-questions-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- UNIT 3                                                    -->
+    <!-- ========================================================= -->
+    <section id="unit-3" class="unit-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">جزء الشرح · الوحدة الثالثة</span>
+          <span class="dossier-meta">الفروق الفردية، التوزيع الاعتدالي، ونظريات الذكاء</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm unit-done-btn" id="btn-done-u3" onclick="toggleUnitComplete('u3')">
+          <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+          <span>تحديد الوحدة كمكتملة</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">الفروق الفردية قاعدة تربوية حتمية: لا يوجد صف متجانس بالكامل</h2>
+      <p class="standfirst">
+        تتوزع السمات العقلية والتحصيلية في المجتمع وفق المنحنى الاعتدالي؛ ما يفرض على المدرسة الانتقال من قياس الذكاء كرقم أحادي جامد إلى استثمار تعدد الذكاءات وتفريد التعليم.
+      </p>
+
+      <div class="split-layout">
+        <div class="explain-block">
+          <p class="prose">
+            تشير <strong>الفروق الفردية</strong> إلى الانحرافات والتباينات بين الأفراد في السمات الجسمية والعقلية والشخصية حول متوسط الجماعة. وتتضح أهميتها التربوية في تكييف طرق التدريس ومراعاة أن التباين ظاهرة كمية في الدرجة غالباً لا في النوع، وتنتج عن تفاعل مستمر بين <strong>الاستعداد الوراثي</strong> و<strong>الإثراء البيئي</strong>.
+          </p>
+
+          <ul class="concept-list">
+            <li class="concept-item">
+              <div class="concept-item-title">
+                <span class="index-num">01</span>
+                <span>من العامل العام <bdi dir="ltr">(g)</bdi> إلى الذكاءات المتعددة</span>
+              </div>
+              <div>
+                افترض <strong>تشارلز سبيرمان</strong> وجود قدرة عقلية عامة <bdi dir="ltr">(g)</bdi> تشترك في كل المهام، إلى جانب قدرات نوعية <bdi dir="ltr">(s)</bdi>. ثم وسّع <strong>لويس ثيرستون</strong> الرؤية إلى سبع قدرات عقلية أولية مستقلة نسبياً. أما <strong>هوارد جاردنر</strong> فرفض اختزال الذكاء في رقم واحد وقدّم ٨ ذكاءات (اللغوي، المنطقي الرياضي، المكاني، الجسدي الحركي، الموسيقي، الاجتماعي، الشخصي، والطبيعي).
+              </div>
+            </li>
+            <li class="concept-item">
+              <div class="concept-item-title">
+                <span class="index-num">02</span>
+                <span>نظرية الذكاء الثلاثي لروبرت ستيرنبرج</span>
+              </div>
+              <div>
+                يتكوّن الذكاء الناجح من ثلاثة أبعاد متكاملة: <strong>الذكاء التحليلي</strong> (المقارنة، التقويم، وحل المسائل الأكاديمية)، و<strong>الذكاء الإبداعي</strong> (التعامل مع المواقف المستجدة وابتكار حلول أصيلة)، و<strong>الذكاء العملي</strong> (تطبيق المعرفة في الحياة اليومية والتكيف مع البيئة).
+              </div>
+            </li>
+            <li class="concept-item">
+              <div class="concept-item-title">
+                <span class="index-num">03</span>
+                <span>استثمار الفروق الفردية داخل الصف</span>
+              </div>
+              <div>
+                عبر <strong>التعليم المتمايز</strong> (تنويع المحتوى أو النشاط أو المنتج)، و<strong>المجموعات المرنة</strong>، وبرامج <strong>الإثراء</strong> للموهوبين مقابل <strong>التدريس العلاجي</strong> لبطيئي التعلم، دون وصم أو إهمال.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Lab 3: Normal Distribution Bell Curve -->
+        <aside class="lab-card" aria-label="مستكشف منحنى التوزيع الاعتدالي للفروق الفردية">
+          <div class="dossier-bar-group" style="justify-content: space-between;">
+            <h3 class="sub-title" style="margin:0;">المنحنى الاعتدالي لنسب الذكاء <bdi dir="ltr">(IQ)</bdi></h3>
+            <span class="tag-chip">انقر على نطاق</span>
+          </div>
+          <svg class="bell-svg" viewBox="0 0 420 210" role="img" aria-label="منحنى التوزيع الاعتدالي التفاعلي">
+            <rect x="0" y="0" width="420" height="210" rx="6" fill="var(--background)" />
+            <!-- Grid lines -->
+            <line x1="20" y1="165" x2="400" y2="165" stroke="var(--outline)" stroke-width="1.5" />
+            <!-- Highlight zones (clickable) -->
+            <path class="svg-zone" onclick="selectBellZone('low')" d="M25,165 C55,163 75,152 95,134 L95,165 Z" fill="var(--data-4)" opacity="0.72" />
+            <path class="svg-zone" onclick="selectBellZone('midlow')" d="M95,134 C118,108 134,68 152,44 L152,165 L95,165 Z" fill="var(--data-2)" opacity="0.72" />
+            <path class="svg-zone" onclick="selectBellZone('avg')" d="M152,44 C172,22 190,18 210,18 C230,18 248,22 268,44 L268,165 L152,165 Z" fill="var(--data-1)" opacity="0.82" />
+            <path class="svg-zone" onclick="selectBellZone('midhigh')" d="M268,44 C286,68 302,108 325,134 L325,165 L268,165 Z" fill="var(--data-3)" opacity="0.75" />
+            <path class="svg-zone" onclick="selectBellZone('high')" d="M325,134 C345,152 365,163 395,165 L325,165 Z" fill="var(--primary)" opacity="0.78" />
+            <!-- Curve outline -->
+            <path d="M25,165 C55,163 75,152 95,134 C118,108 134,68 152,44 C172,22 190,18 210,18 C230,18 248,22 268,44 C286,68 302,108 325,134 C345,152 365,163 395,165" fill="none" stroke="var(--outline)" stroke-width="2.2" />
+            <!-- Mean line -->
+            <line x1="210" y1="18" x2="210" y2="165" stroke="var(--background)" stroke-dasharray="4 3" stroke-width="1.5" />
+            <!-- Axis labels -->
+            <text x="65" y="185" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">٧٠ فأقل</text>
+            <text x="124" y="185" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">٨٥</text>
+            <text x="210" y="185" text-anchor="middle" fill="var(--on-surface)" font-weight="700" font-size="11">١٠٠ (المتوسط)</text>
+            <text x="296" y="185" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">١١٥</text>
+            <text x="358" y="185" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">١٣٠+</text>
+            <text x="210" y="102" text-anchor="middle" fill="var(--on-primary)" font-weight="700" font-size="13">٦٨٪ ضمن المتوسط</text>
+          </svg>
+          <div class="lab-tabs" role="group" aria-label="نطاقات المنحنى الاعتدالي">
+            <button type="button" class="btn btn-secondary btn-sm is-active" id="bell-btn-avg" onclick="selectBellZone('avg')">النطاق المتوسط (٨٥–١١٥)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="bell-btn-high" onclick="selectBellZone('high')">المتفوقون (١٣٠+)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="bell-btn-low" onclick="selectBellZone('low')">بطيئو التعلم / الاحتياجات الخاصة</button>
+          </div>
+          <div class="lab-output" id="bell-lab-output" aria-live="polite">
+            <strong>الفئة المتوسطة (حوالي ٦٨٪ ضمن انحراف معياري واحد <bdi dir="ltr">±1 SD</bdi>):</strong> تمثل القاعدة الكبرى في الصف الدراسي؛ وتستفيد من تنويع استراتيجيات الشرح وفق الذكاءات المتعددة لرفع دافعية الجميع.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Unit 3 Questions -->
+      <div class="quiz-band">
+        <div class="quiz-band-header">
+          <div>
+            <span class="dossier-pill">جزء الأسئلة · تطبيق مباشر على الوحدة الثالثة</span>
+            <h3 class="sub-title" style="margin-top: var(--space-sm); margin-bottom: 0;">اختبر فهمك للفروق الفردية ونظريات الذكاء</h3>
+          </div>
+          <span class="dossier-meta" id="u3-score-badge">أُجيب: ٠ / ٤</span>
+        </div>
+        <div class="questions-stack" id="u3-questions-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- UNIT 4                                                    -->
+    <!-- ========================================================= -->
+    <section id="unit-4" class="unit-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">جزء الشرح · الوحدة الرابعة</span>
+          <span class="dossier-meta">نظريات التعلم السلوكية والمعرفية والدافعية</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm unit-done-btn" id="btn-done-u4" onclick="toggleUnitComplete('u4')">
+          <i data-lucide="check-circle-2" width="16" height="16" aria-hidden="true"></i>
+          <span>تحديد الوحدة كمكتملة</span>
+        </button>
+      </div>
+
+      <h2 class="section-title">من المثير والاستجابة إلى معالجة المعلومات وبناء الدافعية للتعلم</h2>
+      <p class="standfirst">
+        تقدّم نظريات التعلم تفسيرات متكاملة لاكتساب السلوك والمعرفة؛ فالسلوكية تضبط البيئة والتعزيز، والاجتماعية تبرز النمذجة، والمعرفية تتابع مسار المعلومة داخل الذاكرة.
+      </p>
+
+      <div class="split-layout">
+        <div class="explain-block">
+          <p class="prose">
+            يُعرَّف <strong>التعلّم</strong> بأنه تغيّر شبه دائم في الأداء أو الحصيلة المعرفية ناتج عن الممارسة والخبرة، ولا يُعدّ تعلّماً ما ينجم عن النضج الطبيعي وحده أو التعب العابر أو الأدوية. وتتعدد المدارس المفسّرة لهذا التغيّر:
+          </p>
+
+          <ul class="concept-list">
+            <li class="concept-item">
+              <div class="concept-item-title">
+                <span class="index-num">01</span>
+                <span>المدرسة السلوكية: بافلوف وثورندايك وسكينر</span>
+              </div>
+              <div>
+                <strong>الإشراط الكلاسيكي (بافلوف):</strong> اقتران مثير محايد بمثير طبيعي حتى يكتسب المثير الشرطي القدرة على استدعاء الاستجابة (يفسّر تَكوّن القلق المدرسي أو حب المادة). <strong>المحاولة والخطأ (ثورندايك):</strong> صاغ قوانين <strong>الأثر</strong> (السلوك المتبوع برضا يقوى)، و<strong>الاستعداد</strong>، و<strong>التمرين</strong>. <strong>الإشراط الإجرائي (سكينر):</strong> يتشكل السلوك وفق نتائجه المباشرة عبر التعزيز والعقاب وجداول التعزيز (المتواصل مقابل المتقطع).
+              </div>
+            </li>
+            <li class="concept-item">
+              <div class="concept-item-title">
+                <span class="index-num">02</span>
+                <span>التعلم الاجتماعي بالملاحظة (ألبرت باندورا)</span>
+              </div>
+              <div>
+                يتعلّم الطلاب الكثير بمراقبة النماذج (المعلم والأقران) دون محاولة وخطأ مباشرين، عبر أربع عمليات متسلسلة: <strong>الانتباه</strong> للنموذج، و<strong>الاحتفاظ</strong> بالتمثيل الذهني، و<strong>الاسترجاع الحركي</strong>، و<strong>الدافعية</strong> (التعزيز البديل والذاتي).
+              </div>
+            </li>
+            <li class="concept-item">
+              <div class="concept-item-title">
+                <span class="index-num">03</span>
+                <span>نموذج معالجة المعلومات والدافعية</span>
+              </div>
+              <div>
+                تمر المعلومات بثلاث محطات: <strong>الذاكرة الحسية</strong> (سعة كبيرة ومدى ثوانٍ معدودة)، و<strong>الذاكرة العاملة</strong> (محدودة السعة وتعتمد على التكرار والتجزئة)، و<strong>الذاكرة طويلة المدى</strong> (الترميز الدلالي والربط بالمعرفة السابقة). وتغذّي <strong>الدافعية الداخلية</strong> (حب الاستطلاع والكفاءة) الاستمرار أكثر من المكافآت المادية العابرة، كما يفسر <strong>واينر</strong> مثابرة الطالب بعزوه للنجاح والفشل إلى أسباب داخلية أو خارجية، ثابتة أو متغيرة.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Lab 4: Skinner 2x2 Operant Matrix -->
+        <aside class="lab-card" aria-label="مختبر مصفوفة سكينر للتعزيز والعقاب">
+          <div class="dossier-bar-group" style="justify-content: space-between;">
+            <h3 class="sub-title" style="margin:0;">مختبر سكينر: التعزيز مقابل العقاب</h3>
+            <span class="tag-chip">مصفوفة ٢ × ٢</span>
+          </div>
+          <p style="margin:0; font-size:0.93rem; color: var(--on-surface-variant);">
+            يخلط كثيرون بين التعزيز السلبي والعقاب! انقر على أي خلية في المصفوفة لفهم القاعدة الدقيقة وأثرها في تكرار السلوك:
+          </p>
+          <div class="skinner-grid" role="group" aria-label="مصفوفة الإشراط الإجرائي">
+            <button type="button" class="skinner-cell is-selected" id="sk-pos-reinf" onclick="selectSkinnerCell('pos-reinf')">
+              <strong>التعزيز الإيجابي</strong>
+              <span class="skinner-sub">إضافة مثير سار ← يزيد السلوك</span>
+            </button>
+            <button type="button" class="skinner-cell" id="sk-neg-reinf" onclick="selectSkinnerCell('neg-reinf')">
+              <strong>التعزيز السلبي</strong>
+              <span class="skinner-sub">إزالة مثير منفر ← يزيد السلوك</span>
+            </button>
+            <button type="button" class="skinner-cell" id="sk-pos-pun" onclick="selectSkinnerCell('pos-pun')">
+              <strong>العقاب الإيجابي (بالإضافة)</strong>
+              <span class="skinner-sub">إضافة مثير منفر ← يقلل السلوك</span>
+            </button>
+            <button type="button" class="skinner-cell" id="sk-neg-pun" onclick="selectSkinnerCell('neg-pun')">
+              <strong>العقاب السلبي (بالحرمان)</strong>
+              <span class="skinner-sub">سحب مثير سار ← يقلل السلوك</span>
+            </button>
+          </div>
+          <div class="lab-output" id="skinner-lab-output" aria-live="polite">
+            <strong>التعزيز الإيجابي:</strong> تقديم مكافأة أو ثناء صفي مباشر عقب إجابة الطالب الصحيحة؛ والنتيجة هي <strong>زيادة احتمال تكرار السلوك</strong> مستقبلاً.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Unit 4 Questions -->
+      <div class="quiz-band">
+        <div class="quiz-band-header">
+          <div>
+            <span class="dossier-pill">جزء الأسئلة · تطبيق مباشر على الوحدة الرابعة</span>
+            <h3 class="sub-title" style="margin-top: var(--space-sm); margin-bottom: 0;">اختبر فهمك لنظريات التعلم والذاكرة والدافعية</h3>
+          </div>
+          <span class="dossier-meta" id="u4-score-badge">أُجيب: ٠ / ٤</span>
+        </div>
+        <div class="questions-stack" id="u4-questions-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 5: CUMULATIVE QUESTION BANK & MASTERY TRACKER     -->
+    <!-- ========================================================= -->
+    <section id="question-bank" class="unit-section reveal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-group">
+          <span class="dossier-pill">القسم الخامس · بنك الأسئلة الشامل</span>
+          <span class="dossier-meta">مراجعة تراكمية (٢٠ سؤالاً) تغطي الوحدات الأربع حتى حدود ص ١٣٠</span>
+        </div>
+        <span class="dossier-meta" id="bank-count-label">يعرض: ٤ أسئلة تحدٍّ إضافية + ملخص الأداء</span>
+      </div>
+
+      <h2 class="section-title">بنك الأسئلة التراكمي ومؤشر التمكن في الوحدات</h2>
+      <p class="standfirst">
+        استعرض نتائجك حسب كل وحدة دراسية، واستخدم المرشحات لتدريب نفسك على أسئلة الوحدات المختلفة أو على الأسئلة التحدّية الإضافية.
+      </p>
+
+      <!-- Mastery Dashboard Cards -->
+      <div class="mastery-grid" id="mastery-grid">
+        <div class="mastery-item">
+          <div class="mastery-head">
+            <span>الوحدة ١: المدخل والمناهج</span>
+            <span class="dossier-meta" id="m-label-u1">٠ / ٥ صحيح</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="m-bar-u1"></div></div>
+        </div>
+        <div class="mastery-item">
+          <div class="mastery-head">
+            <span>الوحدة ٢: النمو المعرفي</span>
+            <span class="dossier-meta" id="m-label-u2">٠ / ٥ صحيح</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="m-bar-u2"></div></div>
+        </div>
+        <div class="mastery-item">
+          <div class="mastery-head">
+            <span>الوحدة ٣: الفروق والذكاء</span>
+            <span class="dossier-meta" id="m-label-u3">٠ / ٥ صحيح</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="m-bar-u3"></div></div>
+        </div>
+        <div class="mastery-item">
+          <div class="mastery-head">
+            <span>الوحدة ٤: التعلم والدافعية</span>
+            <span class="dossier-meta" id="m-label-u4">٠ / ٥ صحيح</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="m-bar-u4"></div></div>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="controls-bar">
+        <div class="field-group">
+          <label class="field-label" for="filter-unit">تصفية حسب الوحدة</label>
+          <select class="field-select" id="filter-unit" onchange="renderBankQuestions()">
+            <option value="bank" selected>أسئلة التحدي التراكمية فقط (٤ أسئلة جديدة)</option>
+            <option value="all">بنك المراجعة الكامل (٢٠ سؤالاً)</option>
+            <option value="u1">الوحدة الأولى: المدخل والمناهج (٥ أسئلة)</option>
+            <option value="u2">الوحدة الثانية: النمو المعرفي (٥ أسئلة)</option>
+            <option value="u3">الوحدة الثالثة: الفروق الفردية والذكاء (٥ أسئلة)</option>
+            <option value="u4">الوحدة الرابعة: نظريات التعلم والدافعية (٥ أسئلة)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-level">تصفية حسب المستوى المعرفي</label>
+          <select class="field-select" id="filter-level" onchange="renderBankQuestions()">
+            <option value="all">كل المستويات</option>
+            <option value="تأسيس">تأسيس وفهم مفاهيمي</option>
+            <option value="تطبيق">تطبيق ومواقف صفية</option>
+            <option value="تحليل">تحليل ومقارنة</option>
+          </select>
+        </div>
+        <div class="control-actions">
+          <button type="button" class="btn btn-secondary" onclick="exportProgressReport()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            <span>تصدير التقرير</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-reset-all" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            <span>إعادة ضبط الإجابات</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-msg" id="action-status-msg" aria-live="polite"></div>
+
+      <div class="questions-stack" id="bank-questions-container"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>المصدر المرجعي: «علم النفس التعليمي-13610 (1).pdf» (النطاق التأسيسي الأول حتى حدود صفحة ١٣٠، مُنظَّم وفق المعايير الأكاديمية لعلم النفس التربوي).</span>
+      <span>يتم حفظ تقدمك وإجاباتك تلقائياً داخل الجلسة عبر نظام الحفظ المدمج.</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTION_BANK = [
+      // Unit 1 (4 inline + 1 challenge)
+      {
+        id: `q1`, unit: `u1`, inUnit: true, level: `تأسيس`,
+        stem: `أيّ مناهج البحث الآتية يُعدّ الوحيد القادر على إثبات علاقة السبب والنتيجة بين استراتيجية تدريس معينة والتحصيل الدراسي؟`,
+        options: [
+          `المنهج الوصفي المسحي`,
+          `المنهج الارتباطي`,
+          `المنهج التجريبي`,
+          `منهج دراسة الحالة الفردية`
+        ],
+        correct: 2,
+        rationale: `المنهج التجريبي يعتمد على معالجة المتغير المستقل عمداً وتوزيع المشاركين مع ضبط المتغيرات الدخيلة، ولذلك يثبت السببية بخلاف الارتباطي الذي يكتفي بقياس قوة العلاقة.`
+      },
+      {
+        id: `q2`, unit: `u1`, inUnit: true, level: `تطبيق`,
+        stem: `عندما يتوقّع المعلم انخفاض تحصيل طالبٍ ما نتيجة غيابه المتكرر وقلة نومه قبل بدء الاختبار، فأي هدف من أهداف علم النفس التعليمي يمارسه هنا؟`,
+        options: [
+          `الفهم فقط`,
+          `التنبؤ`,
+          `الضبط الصفي`,
+          `التقويم الختامي`
+        ],
+        correct: 1,
+        rationale: `استشراف النتائج المستقبلية بناءً على مؤشرات أو متغيرات راهنة يمثّل هدف التنبؤ؛ أما التدخل لتعديل الوضع فهو الضبط.`
+      },
+      {
+        id: `q3`, unit: `u1`, inUnit: true, level: `تحليل`,
+        stem: `في تجربة لاختبار أثر «الخرائط الذهنية» على استيعاب المفاهيم التاريخية، ما الذي يمثّل المتغير التابع؟`,
+        options: [
+          `استخدام الخرائط الذهنية مقابل الشرح التقليدي`,
+          `درجات الطلاب في اختبار استيعاب المفاهيم التاريخية`,
+          `مستوى التحصيل السابق للطلاب`,
+          `زمن الحصة الدراسية المخصص للدرس`
+        ],
+        correct: 1,
+        rationale: `المتغير التابع هو النتيجة أو الأثر الذي يُقاس بعد تطبيق المعالجة التجريبية (الخرائط الذهنية)، بينما زمن الحصة والتحصيل السابق متغيرات ضابطة.`
+      },
+      {
+        id: `q4`, unit: `u1`, inUnit: true, level: `تأسيس`,
+        stem: `وجد باحث معامل ارتباط موجب قيمته (<bdi dir="ltr">+0.72</bdi>) بين ساعات القراءة الحرة والطلاقة اللغوية. ما الاستنتاج العلمي الأدق؟`,
+        options: [
+          `القراءة الحرة هي السبب الوحيد للطلاقة اللغوية`,
+          `توجد علاقة طردية قوية بين المتغيرين دون الجزم بالسببية المطلقة`,
+          `الطلاقة اللغوية تقل كلما زادت ساعات القراءة`,
+          `التجربة أثبتت فشل القراءة الموجهة`
+        ],
+        correct: 1,
+        rationale: `معامل الارتباط الموجب يشير إلى تغيّر المتغيرين في الاتجاه نفسه وبقوة عالية نسبياً، لكن الارتباط وحده لا يُثبت السببية المباشرة لاحتمال وجود متغير ثالث.`
+      },
+      {
+        id: `q5`, unit: `u1`, inUnit: false, level: `تحليل`,
+        stem: `أراد معلم تقييم فاعلية وسيلة تعليمية جديدة، فطبّقها على فصل متفوقين وقارن نتائجه بفصل آخر متوسط المستوى دون تكافؤ مسبق. ما الخلل المنهجي الأساسي هنا؟`,
+        options: [
+          `عدم وجود متغير تابع واضح`,
+          `الاعتماد على الملاحظة النوعية`,
+          `عدم ضبط المتغير الدخيل (التحصيل المسبق / القدرة) قبل التجربة`,
+          `زيادة عدد أفراد العينة عن الحد المطلوب`
+        ],
+        correct: 2,
+        rationale: `اختلاف المستوى المسبق بين المجموعتين يهدد الصدق الداخلي للتجربة؛ إذ قد تعود الفروق النهائية إلى تفوق الفصل أصلاً لا إلى الوسيلة الجديدة.`
+      },
+
+      // Unit 2 (4 inline + 1 challenge)
+      {
+        id: `q6`, unit: `u2`, inUnit: true, level: `تطبيق`,
+        stem: `رأى طفلٌ حصاناً لأول مرة فأطلق عليه كلمة «كلب كبير» استناداً إلى معرفته السابقة بالكلاب، ثم بعد أن شرح له والده الفروق بينهما أنشأ فئة جديدة باسم «حصان». ماذا يمثّل تصرّف الطفل الثاني؟`,
+        options: [
+          `التمثيل (الاستيعاب)`,
+          `المواءمة`,
+          `التمركز حول الذات`,
+          `الارتباط الشرطي`
+        ],
+        correct: 1,
+        rationale: `إدخال الحصان في مخطط الكلب أولاً كان تمثيلاً، أما تعديل البنية العقلية وإنشاء مخطط جديد للتمييز بينهما فهو المواءمة للوصول إلى التوازن المعرفي.`
+      },
+      {
+        id: `q7`, unit: `u2`, inUnit: true, level: `تأسيس`,
+        stem: `في أي مرحلة من مراحل بياجيه يبدأ الطفل بإتقان مفهوم «الاحتفاظ» (إدراك أن كمية الماء لا تتغير عند سكبه في إناء أضيق وأطول)؟`,
+        options: [
+          `المرحلة الحسية الحركية`,
+          `مرحلة ما قبل العمليات`,
+          `مرحلة العمليات المادية (العيانية)`,
+          `بداية مرحلة الرضاعة`
+        ],
+        correct: 2,
+        rationale: `يتحرر الطفل في مرحلة العمليات المادية (٧–١١ سنة) من التمركز الإدراكي حول بُعد واحد، ويدرك المقلوبية والاحتفاظ بالكمية والكتلة.`
+      },
+      {
+        id: `q8`, unit: `u2`, inUnit: true, level: `تطبيق`,
+        stem: `يستطيع طالب حل معادلة جبرية إذا قدّم له المعلم تلميحاً للخطوة الأولى فقط، لكنه يعجز عن حلها بمفرده تماماً. أين تقع هذه المهمة وفق فيجوتسكي؟`,
+        options: [
+          `خارج قدرات الطالب تماماً`,
+          `ضمن منطقة الإتقان المستقل الكامل`,
+          `داخل منطقة النمو الوشيك (القريب)`,
+          `في مرحلة العمليات الحسية الحركية`
+        ],
+        correct: 2,
+        rationale: `منطقة النمو الوشيك هي المسافة بين ما ينجزه المتعلم مستقلاً وما ينجزه بتوجيه ودعم مؤقت (السقالات التعليمية) من معلم أو قرين أكثر خبرة.`
+      },
+      {
+        id: `q9`, unit: `u2`, inUnit: true, level: `تحليل`,
+        stem: `كيف ينظر فيجوتسكي إلى «الحديث الذاتي» (تحدث الطفل بصوت مسموع مع نفسه أثناء حل لغز صعب) على خلاف بياجيه؟`,
+        options: [
+          `يراه دليلاً على عجز اجتماعي يزول بلا أثر معرفي`,
+          `يراه أداة لتنظيم التفكير وتوجيه السلوك تتحول لاحقاً إلى حديث داخلي`,
+          `يراه مجرد تقليد آلي لا يرتبط بحل المشكلات`,
+          `يراه سمة خاصة بمرحلة المراهقة فقط`
+        ],
+        correct: 1,
+        rationale: `اعتبر بياجيه الحديث الذاتي مظهراً للتمركز حول الذات، بينما رأى فيجوتسكي أنه مرحلة انتقالية حاسمة تستخدم فيها اللغة للتخطيط وضبط الذات قبل تحولها إلى كلام داخلي.`
+      },
+      {
+        id: `q10`, unit: `u2`, inUnit: false, level: `تحليل`,
+        stem: `أرادت معلمة تدريس مفهوم «الديمقراطية والعدالة المجردة» لطلاب الصف الثالث الابتدائي (٨ سنوات). ما التوصية الأدق المستخلصة من بياجيه؟`,
+        options: [
+          `الاعتماد على تعريفات فلسفية مجردة دون أمثلة`,
+          `تقريب المفهوم عبر مواقف يومية ملموسة وقواعد لعب عادلة يختبرونها عملياً`,
+          `تأجيل تدريس أي قيم اجتماعية حتى سن الثامنة عشرة`,
+          `تكليفهم بكتابة بحث نظري مقارنة بين الدساتير`
+        ],
+        correct: 1,
+        rationale: `طلاب الثامنة في مرحلة العمليات المادية؛ يفكرون بمنطق سليم حين يرتبط المحتوى بأشياء وخبرات ملموسة، بينما يعسر عليهم التجريد الفلسفي الخالص.`
+      },
+
+      // Unit 3 (4 inline + 1 challenge)
+      {
+        id: `q11`, unit: `u3`, inUnit: true, level: `تأسيس`,
+        stem: `في المنحنى الاعتدالي لتوزيع الذكاء والتحصيل، أين تتركز النسبة الكبرى من المتعلمين (حوالي ٦٨٪)؟`,
+        options: [
+          `في الطرف الأعلى فوق نسبة ذكاء ١٣٠`,
+          `في الطرف الأدنى تحت نسبة ذكاء ٧٠`,
+          `حول المتوسط ضمن انحراف معياري واحد (بين ٨٥ و١١٥ تقريباً)`,
+          `بالتساوي التام بين الأطراف والوسط`
+        ],
+        correct: 2,
+        rationale: `يتمركز نحو ثلثي الأفراد (٦٨.٢٪) ضمن انحراف معياري واحد حول المتوسط ١٠٠، بينما تقل النسب تدريجياً كلما اتجهنا نحو طرفي التفوق أو الانخفاض الشديد.`
+      },
+      {
+        id: `q12`, unit: `u3`, inUnit: true, level: `تطبيق`,
+        stem: `طالب يبدع في رسم الخرائط وتصميم المجسمات الهندسية وإدراك الأبعاد، لكنه يجد صعوبة في التعبير الشفهي المطوّل. أيّ ذكاء يبرز لديه وفق تصنيف جاردنر؟`,
+        options: [
+          `الذكاء اللغوي`,
+          `الذكاء المكاني (البصري)`,
+          `الذكاء الموسيقي`,
+          `الذكاء الاجتماعي`
+        ],
+        correct: 1,
+        rationale: `الذكاء المكاني يظهر في القدرة على تصور الأشكال والأبعاد والمسافات ذهنياً وتحويلها إلى رسوم أو مجسمات دقيقة.`
+      },
+      {
+        id: `q13`, unit: `u3`, inUnit: true, level: `تحليل`,
+        stem: `وفق نظرية ستيرنبرج الثلاثية، أي نوع من الذكاء يوظّفه الطالب الذي يبتكر استخداماً جديداً غير مألوف لأدوات بسيطة لحل مشكلة علمية مستجدة؟`,
+        options: [
+          `الذكاء التحليلي`,
+          `الذكاء الإبداعي`,
+          `الذكاء العام عند سبيرمان`,
+          `القدرة الحسابية الأولية`
+        ],
+        correct: 1,
+        rationale: `الذكاء الإبداعي لدى ستيرنبرج يرتبط بالقدرة على التعامل مع المواقف الجديدة وتوليد أفكار أصيلة، بينما التحليلي يختص بالتفكيك والمقارنة، والعملي بالتكيف الواقعي.`
+      },
+      {
+        id: `q14`, unit: `u3`, inUnit: true, level: `تأسيس`,
+        stem: `ما الموقف العلمي الصحيح من العلاقة بين الوراثة والبيئة في تشكيل الفروق الفردية في الذكاء؟`,
+        options: [
+          `الوراثة تحدد الذكاء بنسبة ١٠٠٪ ولا دور للتعليم`,
+          `البيئة تلغي أي أثر للاستعدادات الوراثية`,
+          `الوراثة ترسم مدى الاستعداد والإمكانات، والبيئة التربوية تحدد مقدار تحققها وتفتحها`,
+          `الفروق الفردية عشوائية ولا ترتبط بأي منهما`
+        ],
+        correct: 2,
+        rationale: `يتفق علماء النفس التعليمي على التفاعل الديناميكي بين الوراثة والبيئة؛ فالإثراء التعليمي الجيد يرفع الأداء الفعلي ضمن الإمكانات الوراثية.`
+      },
+      {
+        id: `q15`, unit: `u3`, inUnit: false, level: `تطبيق`,
+        stem: `لاحظت معلّمة أن التفاوت في سرعة إنجاز المهام كبير جداً داخل صفها. ما الإجراء التربوي الأمثل للتعامل مع هذه الفروق الفردية؟`,
+        options: [
+          `إلزام جميع الطلاب بسرعة واحدة ومهمة موحدة دون أي تدرج`,
+          `تطبيق التعليم المتمايز بتدرّج الأنشطة وتنويع مسارات الشرح والتقويم`,
+          `إيقاف شرح المنهج للجميع حتى يتقن أبطأ طالب الدرس`,
+          `الاكتفاء بالاهتمام بالطلبة المتفوقين فقط`
+        ],
+        correct: 1,
+        rationale: `التعليم المتمايز يحقق العدالة التربوية بتوفير مسارات ومستويات تحدٍّ متناسبة مع استعدادات كل فئة دون تعطيل المتقدمين أو إهمال المحتاجين للدعم.`
+      },
+
+      // Unit 4 (4 inline + 1 challenge)
+      {
+        id: `q16`, unit: `u4`, inUnit: true, level: `تطبيق`,
+        stem: `أعفى المعلم طالباً من حل التمارين الإضافية الصعبة لأنه أتمّ واجبه الصفي بدقة والتزم بالهدوء، فزاد التزام الطالب بالواجب لاحقاً. ما نوع الإجراء هنا وفق سكينر؟`,
+        options: [
+          `عقاب سلبي`,
+          `تعزيز إيجابي`,
+          `تعزيز سلبي`,
+          `انطفاء سلوكي`
+        ],
+        correct: 2,
+        rationale: `التعزيز السلبي يعني إزالة أو تجنيب الطالب مثيراً منفراً (التمارين الإضافية الشاقة) نتيجة قيامه بسلوك مرغوب، مما يزيد من تكرار السلوك المرغوب.`
+      },
+      {
+        id: `q17`, unit: `u4`, inUnit: true, level: `تأسيس`,
+        stem: `أصيب طالب بتوتر شديد كلما دخل قاعة امتحان الرياضيات بعد تعرضه سابقاً لتوبيخ حاد في اختبار مفاجئ. أيّ نظرية تفسّر تكوّن هذا التوتر الانفعالي؟`,
+        options: [
+          `الإشراط الكلاسيكي لبافلوف`,
+          `نظرية معالجة المعلومات`,
+          `نظرية الذكاءات المتعددة`,
+          `قانون الاستعداد لثورندايك`
+        ],
+        correct: 0,
+        rationale: `اقترن الموقف المحايد (قاعة الامتحان) بمثير منفر (التوبيخ) فأصبح الموقف نفسه مثيراً شرطياً يستدعي استجابة القلق والتوتر.`
+      },
+      {
+        id: `q18`, unit: `u4`, inUnit: true, level: `تطبيق`,
+        stem: `عندما يستخدم الطالب استراتيجية «التجزئة» (تجميع رقم مكوّن من ١٠ أرقام إلى ٣ مجموعات) ليسهل تذكّره مؤقتاً، أيّ مكوّن من مكونات الذاكرة يساعده هذا الأسلوب على تجاوز محدودية سعته؟`,
+        options: [
+          `الذاكرة الحسية البصرية`,
+          `الذاكرة العاملة (قصيرة المدى)`,
+          `الذاكرة الإجرائية الحركية`,
+          `الاسترجاع العشوائي`
+        ],
+        correct: 1,
+        rationale: `الذاكرة العاملة محدودتها نحو ٥–٩ وحدات معرفية؛ والتجزئة تدمج العناصر في وحدات أكبر ذات معنى مما يضاعف كفاءتها في الاحتفاظ المؤقت والمعالجة.`
+      },
+      {
+        id: `q19`, unit: `u4`, inUnit: true, level: `تحليل`,
+        stem: `أرجع طالب إخفاقه في اختبار العلوم إلى «صعوبة الأسئلة وظلم المصحح» بدلاً من مراجعة خطة مذاكرته. وفق نظرية العزو السببي لواينر، ما الأثر المرجح لهذا العزو؟`,
+        options: [
+          `زيادة دافعيته لتطوير مهارات المذاكرة الذاتية`,
+          `ضعف إحساسه بالقدرة على التحكم بالنتائج مستقبلاً (عزو خارجي غير قابل للضبط)`,
+          `تحسّن تلقائي في الذاكرة طويلة المدى`,
+          `تحوّل دافعيته إلى دافعية داخلية خالصة`
+        ],
+        correct: 1,
+        rationale: `عزو الفشل إلى أسباب خارجية خارجة عن إرادة المتعلم يعفيه من المسؤولية مؤقتاً لكنه يضعف دافعيته لتعديل جهده واستراتيجياته لاحقاً.`
+      },
+      {
+        id: `q20`, unit: `u4`, inUnit: false, level: `تحليل`,
+        stem: `معلّم يشرح قاعدةً نحوية ثم يقدّم نموذجاً عملياً محلولاً أمام الطلاب قبل أن يطلب منهم محاكاة خطواته وتشجيعهم، أيّ أربعة شروط لنظرية التعلم الاجتماعي لباندورا يجب تأمينها بالترتيب؟`,
+        options: [
+          `التكرار، العقاب، التسميع، الانطفاء`,
+          `الانتباه، الاحتفاظ، الاسترجاع الحركي، الدافعية`,
+          `التمثيل، المواءمة، التوازن، الحفظ`,
+          `الاستعداد، الأثر، المران، التجريب`
+        ],
+        correct: 1,
+        rationale: `لنجاح التعلم بالملاحظة عند باندورا لا بد أن ينتبه المتعلم للنموذج، ويحتفظ بالخطوات ذهنياً، ويملك القدرة على تنفيذها (الاسترجاع)، وتتوفر لديه دافعية لأدائها.`
+      }
+    ];
+
+    const EXP_VARS = {
+      ind: `<strong>المتغير المستقل (المُعالَج تجريبياً):</strong> هو العامل الذي يتحكم فيه الباحث ويغيّره عمداً بين المجموعة التجريبية (التعلم التعاوني) والمجموعة الضابطة (المحاضرة التقليدية) لاختبار أثره المباشر.`,
+      dep: `<strong>المتغير التابع (المَقيس):</strong> هو الأداء أو الناتج المتوقع أن يتأثر بالمعالجة التجريبية؛ وهنا يمثّله تحصيل الطلاب في مادة العلوم بعد انتهاء الوحدة.`,
+      ctrl: `<strong>المتغيرات الضابطة:</strong> هي العوامل الدخيلة (مثل زمن الحصة والذكاء المسبق) التي يثبّتها الباحث أو يكافئ بين المجموعتين فيها ليتأكد أن الفرق في التحصيل يرجع لطريقة التدريس وحدها.`,
+      corr: `<strong>حدود المنهج الارتباطي:</strong> لو اكتفينا بقياس العلاقة بين حب العمل الجماعي والتحصيل دون تدخل تجريبي، فلن نعرف هل التعاون رفع التحصيل أم أن المتفوقين هم من يفضّلون التعاون!`
+    };
+
+    const PIAGET_STAGES = {
+      1: `<strong>١. المرحلة الحسية الحركية (٠ – ٢ سنة):</strong> يكتشف الطفل العالم عبر الحواس والحركة. الإنجاز الأبرز هو <strong>بقاء الشيء</strong> (بقاء الأجسام موجودة رغم اختفائها). <em>السقالة المناسبة:</em> اللعب الحسي والتفاعل المباشر بالصوت واللمس.`,
+      2: `<strong>٢. مرحلة ما قبل العمليات (٢ – ٧ سنوات):</strong> ينمو التفكير الرمزي واللغة، لكن يسيطر <strong>التمركز حول الذات</strong> وعدم إدراك الاحتفاظ. <em>السقالة المناسبة:</em> القصص المصورة، اللعب الإيهامي، والتمثيل البصري دون قواعد منطقية جافة.`,
+      3: `<strong>٣. مرحلة العمليات المادية (٧ – ١١ سنة):</strong> يكتسب الطفل <strong>الاحتفاظ</strong> و<strong>التصنيف</strong> و<strong>المقلوبية</strong> بشرط التعامل مع أشياء وخبرات محسوسة. <em>السقالة المناسبة:</em> المجسمات، التجارب اليدوية، والربط بأمثلة واقعية قبل التجريد.`,
+      4: `<strong>٤. مرحلة العمليات المجردة (١١+ سنة):</strong> يقدر المتعلم على <strong>التفكير الافتراضي الاستنباطي</strong> واختبار الفرضيات وتحليل القضايا المجردة. <em>السقالة المناسبة:</em> المناظرات العلمية، حل المشكلات المفتوحة، وبناء المشاريع المستقلة.`
+    };
+
+    const BELL_ZONES = {
+      avg: `<strong>النطاق المتوسط (٨٥ – ١١٥، نحو ٦٨٪ من الطلاب):</strong> يشكّل غالبية الصف الدراسي؛ يحتاج إلى تنويع المداخل الحسية وأنشطة الذكاءات المتعددة للحفاظ على الدافعية وتجنب الرتابة.`,
+      high: `<strong>المتفوقون والموهوبون (١٣٠+، نحو ٢.٢٪):</strong> يلتقطون المفاهيم بسرعة عالية؛ ويحتاجون في الصف إلى أنشطة <strong>إثراء</strong> ومهام حل مشكلات مفتوحة وتكليفات بحثية تمنع الملل الدراسي.`,
+      low: `<strong>بطيئو التعلم وذوو صعوبات التعلم (٧٠–٨٥ فأقل):</strong> يحتاجون إلى تجزئة المهام إلى خطوات صغيرة (سقالات)، وزمن تدريب أطول، ووسائل حسية مباشرة، وتعزيز فوري لكل تقدم جزئي.`
+    };
+
+    const SKINNER_CELLS = {
+      'pos-reinf': `<strong>التعزيز الإيجابي:</strong> تقديم مثير مرغوب فيه (مثل الثناء الصادق أو نقاط تميّز) مباشرةً بعد السلوك الصحيح؛ والنتيجة: <strong>تزداد احتمالية تكرار السلوك مستقبلاً</strong>.`,
+      'neg-reinf': `<strong>التعزيز السلبي (وليس عقاباً!):</strong> رفع أو إزالة مثير منفر (مثل إعفاء المتفوق من واجب روتيني مكرر) بعد قيامه بسلوك مرغوب؛ والنتيجة: <strong>تزداد احتمالية تكرار السلوك</strong>.`,
+      'pos-pun': `<strong>العقاب الإيجابي (بالإضافة):</strong> إضافة مثير منفر (مثل لفت نظر أو تكليف إضافي غير مرغوب) عقب سلوك مرفوض؛ والنتيجة: <strong>ينخفض تكرار السلوك</strong>، مع ضرورة الحذر من آثاره الانفعالية.`,
+      'neg-pun': `<strong>العقاب السلبي (بالحرمان):</strong> سحب ميزة أو مثير سار (مثل تقليص وقت النشاط الترفيهي) عقب إخلال بقواعد الصف؛ والنتيجة: <strong>ينخفض تكرار السلوك غير المرغوب</strong>.`
+    };
+
+    let appState = {
+      answers: {},
+      completedUnits: []
+    };
+
+    const UNIT_NAMES = {
+      u1: `الوحدة الأولى: المدخل والمناهج`,
+      u2: `الوحدة الثانية: النمو المعرفي`,
+      u3: `الوحدة الثالثة: الفروق والذكاء`,
+      u4: `الوحدة الرابعة: التعلم والدافعية`
+    };
+
+    const LETTERS = [`أ`, `ب`, `ج`, `د`];
+
+    function toArabicDigits(val) {
+      const map = [`٠`, `١`, `٢`, `٣`, `٤`, `٥`, `٦`, `٧`, `٨`, `٩`];
+      return String(val).replace(/\d/g, d => map[Number(d)]);
+    }
+
+    function createQuestionCardHTML(q) {
+      const chosen = appState.answers[q.id];
+      const isAnswered = typeof chosen === `number`;
+      const isCorrect = isAnswered && chosen === q.correct;
+
+      const optionsHTML = q.options.map((opt, idx) => {
+        let cls = `option-btn`;
+        if (isAnswered) {
+          if (idx === q.correct) cls += ` is-correct`;
+          else if (idx === chosen) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuestion('${q.id}', ${idx})">
+            <span>${opt}</span>
+            <span class="option-letter">${LETTERS[idx]}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackClass = `feedback-box`;
+      let feedbackText = ``;
+      if (isAnswered) {
+        feedbackClass += isCorrect ? ` is-visible is-correct` : ` is-visible is-wrong`;
+        feedbackText = isCorrect
+          ? `<strong>إجابة صحيحة:</strong> ${q.rationale}`
+          : `<strong>إجابة غير دقيقة:</strong> الإجابة الصحيحة هي (${LETTERS[q.correct]}). ${q.rationale}`;
+      }
+
+      return `
+        <article class="question-card" data-qid="${q.id}">
+          <div class="question-meta">
+            <div class="dossier-bar-group">
+              <span class="index-num">${q.id.toUpperCase()}</span>
+              <span class="tag-chip">${q.level}</span>
+            </div>
+            <span class="dossier-meta">${UNIT_NAMES[q.unit]}</span>
+          </div>
+          <p class="question-stem">${q.stem}</p>
+          <div class="options-list">
+            ${optionsHTML}
+          </div>
+          <div class="${feedbackClass}" aria-live="polite">${feedbackText}</div>
+        </article>
+      `;
+    }
+
+    function renderUnitQuestions() {
+      const units = [`u1`, `u2`, `u3`, `u4`];
+      units.forEach(u => {
+        const container = document.getElementById(`${u}-questions-container`);
+        if (!container) return;
+        const list = QUESTION_BANK.filter(q => q.unit === u && q.inUnit);
+        container.innerHTML = list.map(createQuestionCardHTML).join(``);
+
+        const answeredInUnit = list.filter(q => typeof appState.answers[q.id] === `number`).length;
+        const badge = document.getElementById(`${u}-score-badge`);
+        if (badge) {
+          badge.textContent = `أُجيب: ${toArabicDigits(answeredInUnit)} / ${toArabicDigits(list.length)}`;
+        }
+      });
+    }
+
+    function renderBankQuestions() {
+      const container = document.getElementById(`bank-questions-container`);
+      const unitSelect = document.getElementById(`filter-unit`);
+      const levelSelect = document.getElementById(`filter-level`);
+      const labelEl = document.getElementById(`bank-count-label`);
+      if (!container || !unitSelect || !levelSelect) return;
+
+      const uVal = unitSelect.value;
+      const lVal = levelSelect.value;
+
+      const filtered = QUESTION_BANK.filter(q => {
+        let matchUnit = true;
+        if (uVal === `all`) matchUnit = true;
+        else if (uVal === `bank`) matchUnit = !q.inUnit;
+        else matchUnit = q.unit === uVal;
+
+        const matchLevel = lVal === `all` || q.level === lVal;
+        return matchUnit && matchLevel;
+      });
+
+      if (labelEl) {
+        labelEl.textContent = `يعرض: ${toArabicDigits(filtered.length)} سؤالاً`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="aside-box">
+            <strong>لا توجد أسئلة مطابقة لهذا المرشّح حالياً.</strong>
+            لقد أجبت عن كل الأسئلة في هذا النطاق، أو يمكنك اختيار «كل المستويات» / وحدة أخرى لاستعراض الأسئلة ومراجعتها.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(createQuestionCardHTML).join(``);
+    }
+
+    function updateMetricsAndMastery() {
+      const totalQ = QUESTION_BANK.length;
+      const answeredQs = QUESTION_BANK.filter(q => typeof appState.answers[q.id] === `number`);
+      const correctQs = answeredQs.filter(q => appState.answers[q.id] === q.correct);
+      const pct = answeredQs.length > 0 ? Math.round((correctQs.length / answeredQs.length) * 100) : 0;
+
+      const headerProg = document.getElementById(`header-progress-label`);
+      if (headerProg) headerProg.textContent = `التقدّم المحفوظ: ${toArabicDigits(answeredQs.length)} / ${toArabicDigits(totalQ)} سؤالاً`;
+
+      const kpiAnswered = document.getElementById(`kpi-answered-count`);
+      if (kpiAnswered) kpiAnswered.textContent = `${toArabicDigits(answeredQs.length)} / ${toArabicDigits(totalQ)}`;
+
+      const kpiScore = document.getElementById(`kpi-score-rate`);
+      if (kpiScore) kpiScore.textContent = `${toArabicDigits(pct)}٪`;
+
+      const kpiUnits = document.getElementById(`kpi-units-done`);
+      if (kpiUnits) kpiUnits.textContent = `${toArabicDigits(appState.completedUnits.length)} / ٤`;
+
+      // Update unit completion buttons & TOC chips
+      [`u1`, `u2`, `u3`, `u4`].forEach(u => {
+        const isDone = appState.completedUnits.includes(u);
+        const btn = document.getElementById(`btn-done-${u}`);
+        const tocChip = document.getElementById(`toc-status-${u}`);
+        if (btn) {
+          btn.classList.toggle(`is-done`, isDone);
+          const span = btn.querySelector(`span`);
+          if (span) span.textContent = isDone ? `تم إكمال الوحدة` : `تحديد الوحدة كمكتملة`;
+        }
+        if (tocChip) {
+          tocChip.textContent = isDone ? `مكتملة` : `قيد الدراسة`;
+        }
+
+        // Mastery bars (5 questions per unit total)
+        const uAll = QUESTION_BANK.filter(q => q.unit === u);
+        const uCorrect = uAll.filter(q => appState.answers[q.id] === q.correct).length;
+        const mLabel = document.getElementById(`m-label-${u}`);
+        const mBar = document.getElementById(`m-bar-${u}`);
+        if (mLabel) mLabel.textContent = `${toArabicDigits(uCorrect)} / ${toArabicDigits(uAll.length)} صحيح`;
+        if (mBar) mBar.style.width = `${Math.round((uCorrect / uAll.length) * 100)}%`;
+      });
+    }
+
+    const STORAGE_KEY = 'educational_psychology_progress_v1';
+
+    async function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage errors if blocked
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Keep UI responsive if host storage rejects transiently
+        }
+      }
+    }
+
+    async function answerQuestion(qid, choiceIdx) {
+      if (typeof appState.answers[qid] === `number`) return;
+      appState.answers[qid] = choiceIdx;
+      renderUnitQuestions();
+      renderBankQuestions();
+      updateMetricsAndMastery();
+      await persistState();
+    }
+
+    async function toggleUnitComplete(unitId) {
+      const idx = appState.completedUnits.indexOf(unitId);
+      if (idx === -1) appState.completedUnits.push(unitId);
+      else appState.completedUnits.splice(idx, 1);
+      updateMetricsAndMastery();
+      await persistState();
+    }
+
+    function selectExpVar(key) {
+      const out = document.getElementById(`exp-lab-output`);
+      if (out && EXP_VARS[key]) out.innerHTML = EXP_VARS[key];
+      [`ind`, `dep`, `ctrl`, `corr`].forEach(k => {
+        const b = document.getElementById(`exp-tab-${k}`);
+        if (b) b.classList.toggle(`is-active`, k === key);
+      });
+    }
+
+    function selectPiagetStage(stageNum) {
+      const out = document.getElementById(`piaget-lab-output`);
+      if (out && PIAGET_STAGES[stageNum]) out.innerHTML = PIAGET_STAGES[stageNum];
+      [1, 2, 3, 4].forEach(n => {
+        const b = document.getElementById(`piaget-btn-${n}`);
+        if (b) b.classList.toggle(`is-active`, n === stageNum);
+      });
+    }
+
+    function selectBellZone(zoneKey) {
+      const normalized = (zoneKey === `midlow` || zoneKey === `midhigh`) ? `avg` : zoneKey;
+      const out = document.getElementById(`bell-lab-output`);
+      if (out && BELL_ZONES[normalized]) out.innerHTML = BELL_ZONES[normalized];
+      [`avg`, `high`, `low`].forEach(k => {
+        const b = document.getElementById(`bell-btn-${k}`);
+        if (b) b.classList.toggle(`is-active`, k === normalized);
+      });
+    }
+
+    function selectSkinnerCell(cellKey) {
+      const out = document.getElementById(`skinner-lab-output`);
+      if (out && SKINNER_CELLS[cellKey]) out.innerHTML = SKINNER_CELLS[cellKey];
+      [`pos-reinf`, `neg-reinf`, `pos-pun`, `neg-pun`].forEach(k => {
+        const b = document.getElementById(`sk-${k}`);
+        if (b) b.classList.toggle(`is-selected`, k === cellKey);
+      });
+    }
+
+    async function handleResetAll(btn) {
+      const msgEl = document.getElementById(`action-status-msg`);
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `انقر ثانية للتأكيد`;
+        if (msgEl) msgEl.textContent = `تنبيه: انقر مرة أخرى على زر إعادة الضبط لمسح جميع الإجابات المحفوظة.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `إعادة ضبط الإجابات`;
+      appState = { answers: {}, completedUnits: [] };
+      renderUnitQuestions();
+      renderBankQuestions();
+      updateMetricsAndMastery();
+      await persistState();
+      if (msgEl) msgEl.textContent = `تمت إعادة ضبط جميع الإجابات والوحدات بنجاح.`;
+    }
+
+    function exportProgressReport() {
+      const msgEl = document.getElementById(`action-status-msg`);
+      const rows = [`رقم السؤال,الوحدة,المستوى,حالة الإجابة`];
+      QUESTION_BANK.forEach(q => {
+        const chosen = appState.answers[q.id];
+        let status = `لم يُجب`;
+        if (typeof chosen === `number`) {
+          status = chosen === q.correct ? `صحيحة` : `خاطئة`;
+        }
+        rows.push(`${q.id},${UNIT_NAMES[q.unit]},${q.level},${status}`);
+      });
+      const csvContent = `\uFEFF` + rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `educational_psychology_progress.csv`
+        });
+        if (msgEl) msgEl.textContent = `تم تصدير تقرير الأداء بصيغة CSV.`;
+      } else {
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'educational_psychology_progress.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (msgEl) msgEl.textContent = `تم تصدير تقرير الأداء بصيغة CSV.`;
+      }
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.reveal`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(el => el.classList.add(`is-visible`));
+        return;
+      }
+      const io = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => io.observe(el));
+    }
+
+    async function initApp() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const savedLocal = JSON.parse(raw);
+          if (savedLocal && typeof savedLocal === `object`) {
+            appState = {
+              answers: savedLocal.answers && typeof savedLocal.answers === `object` ? savedLocal.answers : {},
+              completedUnits: Array.isArray(savedLocal.completedUnits) ? savedLocal.completedUnits : []
+            };
+          }
+        }
+      } catch (err) {
+        // Proceed with default state
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              answers: saved.answers && typeof saved.answers === `object` ? saved.answers : appState.answers,
+              completedUnits: Array.isArray(saved.completedUnits) ? saved.completedUnits : appState.completedUnits
+            };
+          }
+        } catch (err) {
+          // Proceed with current state
+        }
+      }
+
+      renderUnitQuestions();
+      renderBankQuestions();
+      updateMetricsAndMastery();
+      setupScrollReveal();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
